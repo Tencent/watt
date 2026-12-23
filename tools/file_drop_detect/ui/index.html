@@ -1,0 +1,40 @@
+<div class="field">
+  <select data-param="mode" id="drop-mode">
+    <option value="single" data-i18n="file_drop_detect_tab_single">单文件模式</option>
+    <option value="batch" data-i18n="file_drop_detect_tab_batch">批量模式</option>
+  </select>
+</div>
+<div class="drop-zone" id="drop-zone">
+  <div class="dz-icon">⬇</div>
+  <div id="drop-hint" data-i18n="file_drop_detect_no_file_selected">请拖放 .wem 或 .bnk 文件</div>
+  <div class="dz-sub">.wem / .bnk</div>
+</div>
+<div class="inline-row" style="margin-top:10px">
+  <button class="btn" id="drop-browse" data-i18n="file_drop_detect_batch_import">导入文件</button>
+  <button class="btn" id="drop-clear" data-i18n="file_drop_detect_clear">清除</button>
+  <button class="btn primary" data-tool-action="run" id="drop-exec" data-i18n="execute">执行</button>
+  <button type="button" class="btn ghost" data-audio-nav="event_audio_query" data-i18n="audio_query_open">事件与音源查询</button>
+</div>
+<div class="field" style="margin-top:12px">
+  <label id="drop-file-label" data-i18n="file_drop_detect_current_file">当前文件:</label>
+  <div class="mono path-wrap drop-label" id="drop-label" style="color:var(--text-3)">—</div>
+  <textarea id="drop-batch" data-param="batch_text" rows="5" class="mono" hidden data-i18n-placeholder="file_drop_detect_batch_input_hint"></textarea>
+  <div class="hint" id="drop-batch-count" hidden></div>
+  <input type="hidden" data-param="file_path" id="drop-file-path">
+</div>
+<details>
+  <summary data-i18n="file_drop_detect_options">指定平台与清单，或反查 Bank 的音源</summary>
+  <p><label><span data-i18n="file_drop_detect_platform">工程平台名称</span>
+    <input type="text" data-param="platform" placeholder="Android_High" autocomplete="off">
+  </label></p>
+  <p><label><span data-i18n="file_drop_detect_manifest">同平台 SoundbanksInfo.xml（可选）</span>
+    <input type="text" data-param="soundbanks_info" autocomplete="off">
+  </label></p>
+  <p><label><span data-i18n="file_drop_detect_language">WEM 语言（可选）</span>
+    <input type="text" data-param="language" placeholder="English(US)" autocomplete="off">
+  </label></p>
+  <p><label><span data-i18n="file_drop_detect_project">Wwise 工程文件（仅 .bnk 反查）</span>
+    <input type="text" data-param="project_file" placeholder=".wproj" autocomplete="off">
+  </label></p>
+  <p class="hint" data-i18n="file_drop_detect_options_hint">反查 Bank 音源需填写工程与平台。批量查不同平台的 WEM 时请留空，由每个输入路径确定清单。</p>
+</details>

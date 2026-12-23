@@ -1,0 +1,2 @@
+# WATT build-only dependencies. Not installed or bundled at application runtime.
+PyInstaller==6.22.3

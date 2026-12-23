@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="WATT — Use Wwise wisely.">
+  <defs>
+    <clipPath id="clip-dark">
+      <rect x="0" y="0" width="1200" height="280" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip-dark)">
+    <!-- Pure monochrome dark surface -->
+    <rect width="1200" height="280" fill="#09090b"/>
+
+    <!-- Centered Logo + Wordmark + Subtitle lockup -->
+    <g transform="translate(398, 70) scale(0.14)" fill="#ffffff">
+      <!-- Standard WATT Logo (exact geometry of webui/static/watt.png) -->
+      <rect x="419" y="127" width="161" height="162"/>
+      <rect x="430" y="717" width="140" height="141"/>
+      <rect x="58" y="442" width="110" height="110"/>
+      <rect x="831" y="445" width="110" height="110"/>
+      <rect x="221" y="283" width="141" height="141"/>
+      <rect x="638" y="283" width="141" height="141"/>
+      <rect x="221" y="576" width="141" height="141"/>
+      <rect x="638" y="576" width="141" height="141"/>
+      <rect x="265" y="423" width="52" height="154"/>
+      <rect x="682" y="423" width="53" height="154"/>
+      <rect x="419" y="419" width="162" height="162"/>
+      <polygon points="419,515 427,581 362,646 358,576"/>
+      <polygon points="581,509 648,576 638,639 580,581"/>
+    </g>
+
+    <!-- Main Title -->
+    <text x="570" y="147" fill="#ffffff" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="78" font-weight="800" letter-spacing="4">WATT</text>
+
+    <!-- Subtitle -->
+    <text x="574" y="187" font-family="Consolas,'JetBrains Mono','Cascadia Code','SF Mono',monospace" font-size="23" font-weight="500" letter-spacing="0.6"><tspan fill="#a1a1aa">Use</tspan> <tspan fill="#ffffff" font-weight="700">Wwise</tspan> <tspan fill="#a1a1aa">wisely.</tspan></text>
+
+    <!-- Hairline frame -->
+    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="15.5" fill="none" stroke="#27272a" stroke-width="1.5"/>
+  </g>
+</svg>

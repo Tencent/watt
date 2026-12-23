@@ -1,0 +1,16 @@
+<div class="field">
+  <label for="audio-inputs" data-i18n="audio_query_inputs">Event、WAV 或 UE 资产，每行一项</label>
+  <textarea class="mono audio-inputs" id="audio-inputs" rows="5" spellcheck="false"
+            data-i18n-placeholder="audio_query_placeholder" aria-describedby="audio-query-hint"></textarea>
+  <div class="inline-row">
+    <button type="button" class="btn" id="audio-browse" data-i18n="audio_query_browse">添加文件</button>
+    <button type="button" class="btn" id="audio-selection" data-i18n="audio_query_selection">添加选中的 Event</button>
+    <button type="button" class="btn ghost" id="audio-clear" data-i18n="audio_query_clear">清空</button>
+    <span class="hint" id="audio-count" aria-live="polite"></span>
+  </div>
+  <div class="hint" id="audio-query-hint" data-i18n="audio_query_usage">执行查询当前工程，也可在下方选择已保存工程。</div>
+  <div class="inline-row">
+    <button type="button" class="btn ghost" data-audio-nav="find_bank" data-i18n="audio_query_bank">查询 ShortID 或 Bank</button>
+    <button type="button" class="btn ghost" data-audio-nav="file_drop_detect" data-i18n="audio_query_media">检查 WEM 或 BNK</button>
+  </div>
+</div>

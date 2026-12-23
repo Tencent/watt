@@ -1,0 +1,28 @@
+<div class="sentence">
+  <span data-i18n="check_positioning_label">检查选中对象及其所有子对象中</span>
+  <select data-param="match">
+    <option value="prefix" data-i18n="check_positioning_match_prefix">前缀为</option>
+    <option value="suffix" selected data-i18n="check_positioning_match_suffix">后缀为</option>
+    <option value="contains" data-i18n="check_positioning_match_contains">包含有</option>
+  </select>
+  <input type="text" data-param="content" value="_Local">
+  <span data-i18n="check_positioning_label_suffix">的对象的空间定位方式是否为</span>
+  <select data-param="pos">
+    <option value="2d" data-i18n="check_positioning_pos_2d">2D</option>
+    <option value="3d" data-i18n="check_positioning_pos_3d" data-wwise-min="2017" data-wwise-max="2017">3D</option>
+    <option value="3d_position" data-i18n="check_positioning_pos_3d_position" data-wwise-min="2018">3D（仅位置）</option>
+    <option value="3d_orientation" data-i18n="check_positioning_pos_3d_orientation" data-wwise-min="2018">3D（含朝向）</option>
+    <option value="3d_any" data-i18n="check_positioning_pos_3d_any" data-wwise-min="2018">3D（任何）</option>
+  </select>
+  <label class="check"><input type="checkbox" data-param="check_override" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="check_positioning_check_override">且覆盖父级</span></label>
+</div>
+<template data-wwu-options>
+  <p><label><span data-i18n="wwu_expected_positioning">离线工程目标定位</span>
+    <select data-wwu-option="expected">
+      <option value="2D">2D</option><option value="3D">3D</option>
+      <option value="3D_POSITION" data-i18n="check_positioning_pos_3d_position">3D（仅位置）</option>
+      <option value="3D_ORIENTATION" data-i18n="check_positioning_pos_3d_orientation">3D（含朝向）</option>
+      <option value="3D_ANY" data-i18n="check_positioning_pos_3d_any">3D（任何）</option>
+    </select>
+  </label></p>
+</template>

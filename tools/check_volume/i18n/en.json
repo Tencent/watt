@@ -1,0 +1,21 @@
+{
+  "check_volume_check_selected": "Selected objects",
+  "check_volume_check_children": "And children of selected",
+  "check_volume_title": "Check Volume Fader",
+  "check_volume_no_issue": "All volume faders are 0, no fixes needed",
+  "check_volume_zero": "Objects with volume = 0 ({0}):",
+  "check_volume_non_zero": "Objects with volume != 0 ({0}):",
+  "check_volume_reset_complete": "Volume reset complete: {0}/{1} succeeded",
+  "check_volume_selection_filter": "Selection filter: resetting {0}, skipping {1} unchecked",
+  "check_volume_selection_empty": "No checked rows to reset; nothing was modified",
+  "export_report_volume": "Found {0} objects with volume faders to reset",
+  "check_volume_prefix": "Check whether",
+  "check_volume_selected_only": "selected objects themselves",
+  "check_volume_include_children": "and children of selected objects",
+  "check_volume_suffix": "have volume faders at the initial 0 dB position",
+  "check_volume_label": "3. Check Volume Fader Reset",
+  "check_volume_auto_reset": "Reset faders automatically without confirmation",
+  "tool.check_volume.name": "Volume Fader Inspector",
+  "tool.check_volume.desc": "Auto-detect non-zero volume faders and batch reset to 0 dB",
+  "tool.check_volume.help": "【Reset Volume Fader Tool】\n\nDescription:\nCheck and reset the volume fader (Volume property) of selected objects to 0 dB.\n\nUsage:\n1. Select objects to check in Wwise\n2. Choose detection scope:\n   - Selected Objects: Only detect directly selected objects\n   - Children of Selected: Detect all children of selected objects\n3. Optional: Check \"Reset faders automatically without confirmation\" checkbox\n4. Click \"Execute\" button\n\nEffect:\n- Iterates through all objects with Volume property in selection\n- Outputs list of objects with non-zero volume\n- If this option is checked, automatically resets volume to 0\n- If not checked, asks whether to export detailed report\n\nUse Cases:\n- Batch reset volume faders to default value\n- Clean up unwanted volume adjustments\n- Unify volume settings"
+}

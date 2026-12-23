@@ -1,0 +1,72 @@
+# Build directories
+build/
+dist/
+release/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+/.venv/
+
+# IDEs and local editor state
+.vscode/
+.idea/
+.codebuddy/
+*.swp
+*.swo
+*~
+
+# Local workspace and agent data
+.workbuddy/
+.watt-agent/
+/AGENTS.md
+/BOOTSTRAP.md
+/CODEBUDDY.md
+/HEARTBEAT.md
+/IDENTITY.md
+/SOUL.md
+/TOOLS.md
+/USER.md
+/waapi.skill
+
+# OS files
+.DS_Store
+Thumbs.db
+NUL
+NUL:*
+
+# Logs, build history, and generated installer inputs
+*.log
+.env
+.env.*
+*.pfx
+*.p12
+watt_crash.log
+build_history.json
+build_config.json
+build_logs/
+WATT_Installer.spec
+
+# Generated caches and per-user project settings
+.cache/
+*.validationcache
+*.wsettings
+.pytest_cache/
+/tools/*/user_prefs.json
+/tools/*/smartsheet_record_ids.json
+
+# Local reference material and design sources
+/RefSources/
+/Design/
+/docs/WwiseSDK*/
+
+# Temporary scripts and scan results
+scripts/debug/
+_scan_*
+_debug.txt
+*_plot.py
+*_plot.png
+/docs/sdk_public/

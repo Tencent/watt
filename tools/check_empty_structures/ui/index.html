@@ -1,0 +1,26 @@
+<div class="sentence">
+  <span data-i18n="check_empty_structures_scope_prefix">检测</span>
+  <select data-param="scan_scope">
+    <option value="project" data-i18n="check_empty_structures_scope_project">完整工程</option>
+    <option value="selection" selected data-i18n="check_empty_structures_scope_selection">当前选中对象及其子对象</option>
+  </select>
+  <span data-i18n="check_empty_structures_scope_suffix">中不包含任何 Sound SFX 对象的空音频结构，以及不包含任何有效动作的空 Event。</span>
+</div>
+<div class="field">
+  <label data-i18n="check_empty_structures_structure_settings_label">空音频结构判定设置：</label>
+  <label class="check"><input type="checkbox" data-param="ignore_missing_source_file" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="check_empty_structures_ignore_missing_source_file">不要求 AudioFileSource 文件存在</span></label>
+  <label class="check"><input type="checkbox" data-param="exclude_voice" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="check_empty_structures_exclude_voice">排除 Voice Sound</span></label>
+  <label class="check"><input type="checkbox" data-param="exclude_work_units" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="check_empty_structures_exclude_work_units">排除 WorkUnit 结构节点</span></label>
+</div>
+<div class="field">
+  <label data-i18n="check_empty_structures_event_settings_label">空事件判定设置：</label>
+  <label class="check"><input type="checkbox" data-param="ignore_invalid_action_target"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="check_empty_structures_ignore_invalid_action_target">不要求动作对象有效</span></label>
+</div>
+<template data-wwu-options data-wwu-target-label="check_empty_structures_wwu_roots">
+  <p><label><span data-i18n="check_empty_structures_wwu_scope">离线检测范围</span>
+    <select data-wwu-mode>
+      <option value="ids" data-i18n="check_empty_structures_wwu_ids">指定对象及其子对象</option>
+      <option value="project" data-i18n="check_empty_structures_scope_project">完整工程</option>
+    </select>
+  </label></p>
+</template>

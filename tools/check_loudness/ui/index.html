@@ -1,0 +1,49 @@
+<div class="field">
+  <label for="loudness-mode" data-i18n="check_loudness_mode">测量方式</label>
+  <select id="loudness-mode">
+    <option value="rms" data-i18n="check_loudness_mode_rms">原始 WAV · RMS</option>
+    <option value="loudness" data-i18n="check_loudness_mode_loudness">原始 WAV · LUFS 与采样峰值</option>
+    <option value="static" data-i18n="check_loudness_mode_static">静态估算 · LUFS 与采样峰值</option>
+    <option value="render" data-i18n="check_loudness_mode_render">播放 Event · 测量 Wwise 输出</option>
+  </select>
+  <div class="hint" data-loudness-modes="rms loudness static" data-i18n="check_loudness_scope"></div>
+  <div class="hint" data-loudness-modes="static" data-i18n="check_loudness_static_hint" hidden></div>
+  <div class="field" data-loudness-modes="render" hidden>
+    <label for="loudness-event">Event GUID</label>
+    <div class="inline-row">
+      <input class="grow mono" type="text" id="loudness-event" required autocomplete="off" spellcheck="false">
+      <button type="button" class="btn" id="loudness-selected" data-i18n="check_loudness_selected">读取选中的 Event</button>
+    </div>
+    <div class="hint" data-i18n="check_loudness_render_hint"></div>
+  </div>
+  <div class="loudness-limits">
+    <label class="field" data-loudness-modes="rms">
+      <span data-i18n="check_loudness_rms_limit">RMS 上限 (dBFS)</span>
+      <input type="number" data-loudness-param="threshold" value="-6" min="-999" max="0" step="any" required>
+    </label>
+    <label class="field" data-loudness-modes="loudness static render" hidden>
+      <span data-i18n="check_loudness_integrated_limit">综合响度上限 (LUFS)</span>
+      <input type="number" data-loudness-param="lufs_i_threshold" value="-23" min="-999" max="0" step="any" required>
+    </label>
+    <label class="field" data-loudness-modes="loudness static render" hidden>
+      <span data-i18n="check_loudness_momentary_limit">最大瞬时响度上限 (LUFS)</span>
+      <input type="number" data-loudness-param="momentary_max_threshold" value="-14" min="-999" max="0" step="any" required>
+    </label>
+    <label class="field" data-loudness-modes="loudness static render" hidden>
+      <span data-i18n="check_loudness_peak_limit">采样峰值上限 (dBFS)</span>
+      <input type="number" data-loudness-param="sample_peak_threshold" value="-1" min="-999" max="0" step="any" required>
+    </label>
+    <label class="field" data-loudness-modes="render" hidden>
+      <span data-i18n="check_loudness_seconds">采集时长（秒）</span>
+      <input type="number" data-loudness-param="capture_seconds" value="5" min="1" max="30" step="any" required>
+    </label>
+  </div>
+</div>
+<template data-wwu-options>
+  <p data-loudness-modes="static" hidden>
+    <label><span data-i18n="check_loudness_platform">工程平台名称（可选）</span>
+      <input type="text" data-wwu-option="platform" data-wwu-optional placeholder="Android" autocomplete="off">
+    </label>
+    <span class="hint" data-i18n="check_loudness_platform_hint"></span>
+  </p>
+</template>

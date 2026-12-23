@@ -1,0 +1,70 @@
+{
+    "categories": {
+        "smart_detect": {
+            "order": 10,
+            "display_name": "category_smart_detect",
+            "icon": "search.svg"
+        },
+        "smart_batch": {
+            "order": 20,
+            "display_name": "category_smart_batch",
+            "icon": "pencil.svg"
+        },
+        "find_test": {
+            "order": 30,
+            "display_name": "category_find_test",
+            "icon": "share-2.svg"
+        }
+    },
+    "hidden_tools": [],
+    "tool_orders": {
+        "check_positioning": 101,
+        "smart_review_suite": 102,
+        "check_volume": 103,
+        "check_empty_structures": 104,
+        "check_streaming": 105,
+        "check_bus": 106,
+        "check_mono": 107,
+        "check_loudness": 108,
+        "check_concurrency": 109,
+        "add_note": 201,
+        "clean_redundant": 202,
+        "auto_group_sfx": 203,
+        "property_copy": 204,
+        "smart_reference_copy": 205,
+        "platform_unrandomize": 206,
+        "export_list": 301,
+        "scan_unreferenced": 302,
+        "find_bank": 303,
+        "file_drop_detect": 304,
+        "sound_position_preview": 305,
+        "event_audio_query": 306,
+        "p4_asset_diff": 307,
+        "bank_consistency_scan": 308
+    },
+    "tool_categories": {
+        "check_positioning": "smart_detect",
+        "smart_review_suite": "smart_detect",
+        "check_volume": "smart_detect",
+        "check_empty_structures": "smart_detect",
+        "check_streaming": "smart_detect",
+        "check_bus": "smart_detect",
+        "check_mono": "smart_detect",
+        "check_loudness": "smart_detect",
+        "check_concurrency": "smart_detect",
+        "add_note": "smart_batch",
+        "clean_redundant": "smart_batch",
+        "auto_group_sfx": "smart_batch",
+        "property_copy": "smart_batch",
+        "smart_reference_copy": "smart_batch",
+        "platform_unrandomize": "smart_batch",
+        "export_list": "find_test",
+        "scan_unreferenced": "find_test",
+        "find_bank": "find_test",
+        "file_drop_detect": "find_test",
+        "sound_position_preview": "find_test",
+        "event_audio_query": "find_test",
+        "p4_asset_diff": "find_test",
+        "bank_consistency_scan": "find_test"
+    }
+}

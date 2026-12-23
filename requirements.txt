@@ -1,0 +1,10 @@
+# WATT runtime dependencies, pinned from the audited Windows wheel set.
+# The frozen release bundles these packages; source runs must install them explicitly.
+pywebview==6.2.1
+pythonnet==3.2.1; sys_platform == "win32"
+waapi-client==0.8.1
+soundfile==0.14.0
+numpy==2.5.4
+Send2Trash==2.2.0
+psutil==7.2.2
+comtypes==1.4.17; sys_platform == "win32"

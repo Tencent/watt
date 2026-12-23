@@ -1,0 +1,13 @@
+<div class="sentence">
+  <span data-i18n="check_bus_param_prefix">检查</span>
+  <select data-param="scope">
+    <option value="project" data-i18n="check_bus_scope_project">完整工程</option>
+    <option value="selection" selected data-i18n="check_bus_scope_selection">选中对象及其子对象</option>
+  </select>
+  <span data-i18n="check_bus_param_suffix">中是否存在发送到 Master Audio Bus 的对象。</span>
+</div>
+<label class="check">
+  <input type="checkbox" data-param="bus_direct_only">
+  <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span>
+  <span data-i18n="check_bus_direct_only">仅检查直接路由，跳过继承项</span>
+</label>

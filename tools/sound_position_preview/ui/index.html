@@ -1,0 +1,476 @@
+﻿<style>
+  #pos-root {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    gap: 20px;
+    --pos-insp-w: 300px;
+  }
+  #pos-root [hidden] { display: none !important; }
+
+  /* ---------- strip ---------- */
+  #pos-root .pos-strip {
+    display: flex; align-items: center; gap: 8px;
+    min-height: 42px; flex-shrink: 0;
+  }
+  #pos-obj-list {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 6px;
+    overflow-x: auto; overflow-y: hidden;
+    padding: 2px 2px 4px;
+  }
+  #pos-obj-list::-webkit-scrollbar { height: 4px; }
+  #pos-obj-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+  #pos-root .pos-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 8px 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--glass-deep);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+    max-width: 220px;
+  }
+  #pos-root .pos-chip:hover { background: color-mix(in srgb, var(--card-hover) 58%, transparent); border-color: var(--border-strong); }
+  #pos-root .pos-chip.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--glow-a);
+  }
+  #pos-root .pos-chip.playing { box-shadow: 0 0 0 3px var(--glow-ok); }
+  #pos-root .pos-chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  #pos-root .pos-chip-name {
+    font-size: 12.5px; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;
+  }
+  #pos-root .pos-chip-actions { display: flex; gap: 1px; opacity: 0; transition: opacity 0.12s; }
+  #pos-root .pos-chip:hover .pos-chip-actions,
+  #pos-root .pos-chip.selected .pos-chip-actions { opacity: 1; }
+  #pos-root .pos-chip-empty {
+    font-size: 12px; color: var(--text-3); padding: 0 6px; white-space: nowrap;
+  }
+  #pos-root .pos-strip-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  /* ---------- icon buttons ---------- */
+  #pos-root .pos-icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: var(--radius-s); border: none;
+    background: transparent; color: var(--text-2); cursor: pointer;
+    transition: background 0.12s, color 0.12s; padding: 0;
+  }
+  #pos-root .pos-icon-btn:hover { background: var(--card-hover); color: var(--text); }
+  #pos-root .pos-icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+  #pos-root .pos-icon-btn.active { background: var(--accent-soft); color: var(--accent); }
+  #pos-root .pos-icon-btn svg { width: 14px; height: 14px; }
+  #pos-root .pos-icon-btn.lg {
+    width: 34px; height: 34px; border-radius: var(--radius-m);
+    background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm); color: var(--text);
+  }
+  #pos-root .pos-icon-btn.lg:hover { background: var(--card-hover); }
+  #pos-root .pos-icon-btn.lg.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #pos-root .pos-icon-btn.lg svg { width: 16px; height: 16px; }
+
+  /* ---------- body: fill leftover stage + inspector ---------- */
+  #pos-root .pos-body {
+    flex: 1; min-height: 0;
+    display: flex; gap: 20px; align-items: stretch;
+  }
+  #pos-root .pos-stage {
+    flex: 1; min-width: 0; min-height: 0;
+    display: flex;
+  }
+  #pos-canvas-wrap {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    background: var(--bg-elev);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--card-hi, rgba(255,255,255,0.04));
+  }
+  #pos-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #pos-canvas-wrap.dragging { cursor: grabbing; }
+  #pos-canvas-wrap.path-mode, #pos-canvas-wrap.path-mode #pos-canvas { cursor: crosshair; }
+
+  #pos-root .pos-fab-col {
+    position: absolute; top: 10px; right: 10px;
+    display: flex; flex-direction: column; gap: 8px; z-index: 5;
+  }
+  #pos-root .pos-z-panel {
+    position: absolute; right: 10px; top: 96px; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-sm); padding: 8px;
+  }
+  #pos-root .pos-z-label { font-size: 11px; font-weight: 700; color: var(--text-2); letter-spacing: 0.5px; }
+  #pos-z-slider {
+    width: 22px; height: 138px; margin: 0;
+    writing-mode: vertical-lr; direction: rtl;
+    appearance: slider-vertical; -webkit-appearance: slider-vertical;
+    background: transparent; cursor: pointer;
+  }
+  #pos-root .pos-z-panel input[type="number"] { width: 52px; padding: 3px 4px; font-size: 11px; text-align: center; }
+
+  #pos-root .pos-info {
+    position: absolute; left: 10px; bottom: 10px; z-index: 5;
+    background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-sm); padding: 8px 12px;
+    font-size: 11px; color: var(--text); line-height: 1.7;
+    min-width: 168px; pointer-events: none;
+  }
+  #pos-root .pos-info b { font-weight: 600; color: var(--text-2); font-size: 10px; margin-right: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  #pos-root .pos-info span { font-variant-numeric: tabular-nums; }
+  #pos-root .pos-info .pos-info-grid { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); color: var(--text-2); }
+
+  #pos-root .pos-path-hint {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6;
+    background: var(--accent); color: #fff; font-size: 12px;
+    padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 14px var(--glow-a-strong);
+    white-space: nowrap;
+  }
+  #pos-root .pos-empty {
+    position: absolute; inset: 0; z-index: 4;
+    display: grid; place-items: center;
+    pointer-events: none;
+    color: var(--text-3); font-size: 13px; text-align: center;
+    padding: 24px;
+  }
+  #pos-root .pos-empty span {
+    background: var(--glass);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-m);
+    padding: 12px 18px;
+    max-width: 280px; line-height: 1.55;
+  }
+
+  /* ---------- inspector ---------- */
+  #pos-inspector {
+    width: var(--pos-insp-w); flex-shrink: 0;
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--card-hi, rgba(255,255,255,0.03));
+    overflow: hidden;
+  }
+  #pos-root.insp-collapsed #pos-inspector { display: none; }
+  #pos-root .pos-insp-tabs {
+    display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  #pos-root .pos-insp-tab {
+    flex: 1; border: none; background: transparent;
+    color: var(--text-2); font-size: 12.5px; font-weight: 600;
+    padding: 10px 8px; cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  #pos-root .pos-insp-tab:hover { color: var(--text); background: var(--card-hover); }
+  #pos-root .pos-insp-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  #pos-root .pos-insp-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px;
+  }
+  #pos-root .pos-insp-body::-webkit-scrollbar { width: 6px; }
+  #pos-root .pos-insp-body::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+  #pos-root .pos-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  #pos-root .pos-row:last-child { margin-bottom: 0; }
+  #pos-root .pos-row label { font-size: 12px; color: var(--text-2); flex-shrink: 0; min-width: 36px; }
+  #pos-root .pos-row input[type="number"],
+  #pos-root .pos-row input[type="text"] { flex: 1; min-width: 0; padding: 5px 8px; font-size: 12px; }
+  #pos-root .pos-row select, #pos-root .pos-row .ui-select { flex: 1; min-width: 0; }
+  #pos-root .pos-field { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  #pos-root .pos-field input { width: 100%; }
+  #pos-root .pos-hint { font-size: 12px; color: var(--text-3); line-height: 1.5; padding: 18px 4px; text-align: center; }
+  #pos-root .pos-xyz { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; flex: 1; }
+  #pos-root .pos-xyz input { width: 100%; padding: 5px 6px; font-size: 12px; text-align: center; }
+
+  #pos-root .pos-seg { display: inline-flex; background: var(--card-hover); border-radius: var(--radius-s); padding: 3px; gap: 2px; }
+  #pos-root .pos-seg-btn {
+    border: none; background: transparent; color: var(--text-2);
+    font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 5px; cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  #pos-root .pos-seg-btn.active { background: var(--glass-deep); color: var(--text); box-shadow: var(--shadow-sm); }
+  [data-theme="dark"] #pos-root .pos-seg-btn.active { background: var(--glass-deep); }
+
+  #pos-root .pos-slider-row { display: flex; align-items: center; gap: 10px; }
+  #pos-root .pos-slider-row input[type="range"] { flex: 1; }
+  #pos-root .pos-slider-val { min-width: 44px; text-align: right; font-size: 12px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  #pos-path-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  #pos-path-list:empty { display: none; }
+  #pos-root .pos-path-row { display: flex; align-items: center; gap: 6px; }
+  #pos-root .pos-path-idx { font-size: 11px; font-weight: 700; color: var(--text-2); width: 18px; text-align: right; flex-shrink: 0; }
+  #pos-root .pos-path-row span:nth-child(2) { flex: 1; font-size: 12px; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  /* ---------- transport ---------- */
+  #pos-root .pos-transport {
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--card-hi, rgba(255,255,255,0.03));
+    padding: 8px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  #pos-root .pos-progress {
+    position: absolute; left: 0; top: 0; right: 0; height: 2px;
+    background: transparent; pointer-events: none;
+  }
+  #pos-root .pos-progress i {
+    display: block; height: 100%; width: 0;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--glow-a-strong);
+    transition: width 0.08s linear;
+  }
+  #pos-root .pos-transport .sentence { font-size: 12.5px; }
+  #pos-root .pos-transport .sentence input[type="number"] { width: 64px; min-width: 56px; padding: 4px 8px; }
+  #pos-root .pos-transport-gap { width: 1px; height: 22px; background: var(--border); flex-shrink: 0; }
+  #pos-root #pos-path-add.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+  #pos-root .pos-transport-grow { flex: 1; min-width: 8px; }
+
+  /* ---------- modal ---------- */
+  #pos-modal {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(15, 18, 26, 0.45); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #pos-modal[hidden] { display: none; }
+  #pos-root .pos-modal-card {
+    width: 400px; max-width: calc(100vw - 48px);
+    background: var(--glass);
+    backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border); border-radius: var(--radius-l);
+    box-shadow: var(--shadow-md); padding: 18px;
+  }
+  #pos-root .pos-modal-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+  #pos-root .pos-modal-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  #pos-root .pos-modal-row label { width: 56px; flex-shrink: 0; font-size: 12px; color: var(--text-2); }
+  #pos-root .pos-modal-row input, #pos-root .pos-modal-row select { flex: 1; min-width: 0; }
+  #pos-root .pos-modal-row .ui-select { flex: 1; min-width: 0; }
+  #pos-root .pos-modal-coords { display: flex; gap: 8px; flex: 1; min-width: 0; }
+  #pos-root .pos-modal-coords input { flex: 1; min-width: 0; }
+  #pos-root .pos-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  body.no-fx #pos-root .pos-icon-btn.lg,
+  body.no-fx #pos-root .pos-z-panel,
+  body.no-fx #pos-root .pos-info,
+  body.no-fx #pos-root .pos-empty span {
+    backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--card);
+  }
+
+  @media (max-width: 980px) {
+    #pos-root .pos-body { flex-direction: column; }
+    #pos-inspector { width: 100%; max-height: 240px; }
+    #pos-root .pos-stage { min-height: 280px; }
+  }
+</style>
+
+<div id="pos-root">
+  <div class="pos-strip">
+    <div id="pos-obj-list"></div>
+    <div class="pos-strip-actions">
+      <button class="pos-icon-btn" id="pos-add" data-i18n-title="btn_add_object" title="添加对象">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+      </button>
+      <button class="btn sm" id="pos-import" data-i18n="btn_import">导入</button>
+      <button class="btn sm ghost" id="pos-cleanup" data-i18n="btn_cleanup">清理所有对象</button>
+      <button class="pos-icon-btn" id="pos-insp-toggle" data-i18n-title="insp_toggle" title="检视器">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M10 3v10"/></svg>
+      </button>
+      <button class="pos-icon-btn" id="pos-help" data-i18n-title="tool_help" title="工具说明">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 7.2v4"/><circle cx="8" cy="5.2" r="0.7" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="pos-body">
+    <div class="pos-stage">
+      <div id="pos-canvas-wrap">
+        <canvas id="pos-canvas"></canvas>
+        <div class="pos-empty" id="pos-empty"><span data-i18n="stage_empty">从 Wwise 导入选中的 Event 或 Actor-Mixer</span></div>
+        <div class="pos-fab-col">
+          <button class="pos-icon-btn lg" id="pos-reset" data-i18n-title="btn_reset_view" title="重置视图">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.61-3.89"/><path d="M13.7 2.2v2.6h-2.6"/></svg>
+          </button>
+          <button class="pos-icon-btn lg" id="pos-lock" data-i18n-title="unlock_canvas" title="锁定移动">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+          </button>
+        </div>
+        <div class="pos-z-panel">
+          <span class="pos-z-label">Z</span>
+          <input type="range" id="pos-z-slider" min="-100" max="100" step="0.1" value="0">
+          <input type="number" id="pos-z-input" min="-100" max="100" step="0.1" value="0">
+        </div>
+        <div class="pos-info" id="pos-info"></div>
+        <div class="pos-path-hint" id="pos-path-hint" hidden data-i18n="msg_add_path_point">点击画布添加路径点，右键移除上一个</div>
+      </div>
+    </div>
+
+    <aside id="pos-inspector">
+      <div class="pos-insp-tabs">
+        <button class="pos-insp-tab active" data-insp="object" data-i18n="insp_object">对象</button>
+        <button class="pos-insp-tab" data-insp="mod" data-i18n="insp_mod">调制</button>
+        <button class="pos-insp-tab" data-insp="path" data-i18n="insp_path">路径</button>
+      </div>
+      <div class="pos-insp-body" id="pos-tab-object">
+        <div class="pos-hint" id="pos-insp-empty" data-i18n="insp_empty">在画布或对象条中选中一个声源</div>
+        <div id="pos-insp-fields" hidden>
+          <div class="pos-row">
+            <label data-i18n="dlg_object_name">名称:</label>
+            <input type="text" id="pos-insp-name">
+          </div>
+          <div class="pos-row">
+            <label data-i18n="dlg_object_event">事件:</label>
+            <select id="pos-insp-event"></select>
+          </div>
+          <div class="pos-row">
+            <label data-i18n="dlg_object_position">位置:</label>
+            <div class="pos-xyz">
+              <input type="number" id="pos-insp-x" step="0.1" placeholder="X">
+              <input type="number" id="pos-insp-y" step="0.1" placeholder="Y">
+              <input type="number" id="pos-insp-z" step="0.1" placeholder="Z">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pos-insp-body" id="pos-tab-mod" hidden>
+        <div class="pos-row" style="justify-content:space-between">
+          <div class="pos-seg">
+            <button class="pos-seg-btn active" data-tab="rtpc">RTPC</button>
+            <button class="pos-seg-btn" data-tab="switch">Switch</button>
+          </div>
+          <button class="pos-icon-btn" id="pos-tab-refresh" data-i18n-title="btn_import" title="导入">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
+          </button>
+        </div>
+        <div id="pos-tab-rtpc">
+          <div class="pos-row">
+            <label>RTPC:</label>
+            <select id="pos-rtpc-combo"></select>
+          </div>
+          <div class="pos-row pos-slider-row">
+            <label data-i18n="rtpc_value">值:</label>
+            <input type="range" id="pos-rtpc-slider" min="0" max="100" step="0.1" value="0">
+            <span class="pos-slider-val" id="pos-rtpc-val">0.0</span>
+          </div>
+          <div class="pos-row">
+            <label class="check"><input type="checkbox" id="pos-rtpc-mod"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="rtpc_modulation">调制</span></label>
+          </div>
+          <div class="pos-row" id="pos-rtpc-range-row" hidden>
+            <label data-i18n="rtpc_mod_start">起始:</label>
+            <div class="pos-field"><input type="number" id="pos-rtpc-start" step="1" value="0"></div>
+            <label data-i18n="rtpc_mod_end">结束:</label>
+            <div class="pos-field"><input type="number" id="pos-rtpc-end" step="1" value="100"></div>
+          </div>
+        </div>
+        <div id="pos-tab-switch" hidden>
+          <div class="pos-row">
+            <label data-i18n="switch_group">组:</label>
+            <select id="pos-switch-group"></select>
+          </div>
+          <div class="pos-row">
+            <label data-i18n="switch_state">状态:</label>
+            <select id="pos-switch-state"></select>
+          </div>
+          <div class="pos-row">
+            <label class="check"><input type="checkbox" id="pos-switch-cycle"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="switch_auto_rotate">自动轮换</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="pos-insp-body" id="pos-tab-path" hidden>
+        <div class="pos-row" style="color:var(--text-2);font-size:12px">
+          <span data-i18n="path_target_hint">作用于选中对象</span>
+          <div class="pos-transport-grow"></div>
+          <button class="pos-icon-btn danger" id="pos-path-clear" data-i18n-title="path_clear" title="清空路径">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h11M6.5 4V2.8a.8.8 0 0 1 .8-.8h1.4a.8.8 0 0 1 .8.8V4M4 4l.6 9a1.5 1.5 0 0 0 1.5 1.4h3.8A1.5 1.5 0 0 0 11.4 13L12 4"/></svg>
+          </button>
+        </div>
+        <div id="pos-path-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pos-transport">
+    <div class="pos-progress" id="pos-progress" hidden><i id="pos-progress-fill"></i></div>
+    <button class="btn primary" id="pos-play-all" data-i18n="btn_play_all">全部播放</button>
+    <button class="btn" id="pos-stop-all" data-i18n="btn_stop_all">全部停止</button>
+    <div class="pos-transport-gap"></div>
+    <div class="pos-seg" id="pos-mode-seg">
+      <button class="pos-seg-btn active" data-mode="single" data-i18n="mode_continuous">连续</button>
+      <button class="pos-seg-btn" data-mode="multi" data-i18n="mode_trigger">触发</button>
+    </div>
+    <div class="sentence" id="pos-single-row">
+      <span data-i18n="trigger_duration">时长:</span>
+      <input type="number" id="pos-duration" min="1" max="3600" step="1" value="10">
+      <span>sec</span>
+    </div>
+    <div class="sentence" id="pos-multi-rows" hidden>
+      <span data-i18n="sentence_every">每</span>
+      <input type="number" id="pos-interval" min="0.1" max="60" step="0.1" value="3">
+      <span>sec</span>
+      <span>×</span>
+      <input type="number" id="pos-times" min="1" max="1000" step="1" value="5">
+      <span data-i18n="sentence_times">次</span>
+    </div>
+    <div class="pos-transport-grow"></div>
+    <div class="pos-transport-gap"></div>
+    <button class="btn sm" id="pos-path-add" data-i18n="btn_edit_path">编辑路径</button>
+    <button class="btn sm" id="pos-path-play" data-i18n="btn_start_animation">开始</button>
+    <div class="sentence">
+      <span data-i18n="path_duration">时长:</span>
+      <input type="number" id="pos-path-duration" min="0.1" max="600" step="0.5" value="5">
+      <span>sec</span>
+      <label class="check"><input type="checkbox" id="pos-path-loop"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="btn_loop">循环</span></label>
+    </div>
+  </div>
+
+  <div id="pos-modal" hidden>
+    <div class="pos-modal-card">
+      <div class="pos-modal-title" id="pos-modal-title"></div>
+      <div class="pos-modal-row">
+        <label data-i18n="dlg_object_name">名称:</label>
+        <input type="text" id="pos-modal-name" data-i18n-placeholder="dlg_object_name_ph" placeholder="输入对象名称">
+      </div>
+      <div class="pos-modal-row">
+        <label data-i18n="dlg_object_event">事件:</label>
+        <select id="pos-modal-event"></select>
+      </div>
+      <div class="pos-modal-row">
+        <label data-i18n="dlg_object_position">位置:</label>
+        <div class="pos-modal-coords">
+          <input type="number" id="pos-modal-x" step="0.1" placeholder="X">
+          <input type="number" id="pos-modal-y" step="0.1" placeholder="Y">
+          <input type="number" id="pos-modal-z" step="0.1" placeholder="Z">
+        </div>
+      </div>
+      <div class="pos-modal-actions">
+        <button class="btn" id="pos-modal-cancel" data-i18n="btn_cancel">取消</button>
+        <button class="btn primary" id="pos-modal-save" data-i18n="btn_save">保存</button>
+      </div>
+    </div>
+  </div>
+</div>

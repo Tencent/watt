@@ -1,0 +1,8 @@
+<div class="field">
+  <div class="hint" data-i18n="clean_redundant_hint">在线清理单 Sound 随机或序列容器。循环、名称冲突或无法核验的设置会跳过。Wwise 2017 会同时检查已保存的工程，请先保存再预览。</div>
+  <label class="check"><input type="checkbox" data-param="rename_audio"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="clean_redundant_rename_audio">按容器名称重命名音频对象</span></label>
+  <label class="check"><input type="checkbox" data-param="apply_properties"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="clean_redundant_apply_properties">智能合并容器和音频对象的属性</span></label>
+</div>
+<template data-wwu-options data-wwu-target-label="wwu_direct_containers">
+  <p class="hint" data-i18n="clean_redundant_wwu_hint">只处理明确列出的单 Sound 随机容器。勾选属性合并可迁移受支持的设置。提交会移除容器并更新关联的播放和停止动作。遇到其他引用时保留容器。</p>
+</template>

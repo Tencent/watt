@@ -1,0 +1,142 @@
+<div class="asset-diff-params">
+  <div class="asset-diff-toolbar">
+    <div class="asset-diff-fields">
+      <div class="asset-diff-field">
+        <label data-i18n="p4_asset_diff_compare_mode">比较方式</label>
+        <select data-param="compare_mode" autocomplete="off">
+          <option value="workspace" data-i18n="p4_asset_diff_compare_workspace" selected>工作区改动</option>
+          <option value="revisions" data-i18n="p4_asset_diff_compare_revisions">P4 历史版本</option>
+        </select>
+      </div>
+      <div class="asset-diff-field asset-diff-workspace-only">
+        <label data-i18n="p4_asset_diff_vcs">版本控制</label>
+        <select data-param="vcs">
+          <option value="auto" data-i18n="p4_asset_diff_vcs_auto">自动识别</option>
+          <option value="p4" data-i18n="p4_asset_diff_vcs_p4">Perforce</option>
+          <option value="svn" data-i18n="p4_asset_diff_vcs_svn">SVN</option>
+          <option value="git" data-i18n="p4_asset_diff_vcs_git">Git</option>
+        </select>
+      </div>
+      <div class="asset-diff-field asset-diff-workspace-only">
+        <label data-i18n="p4_asset_diff_baseline">比较基线</label>
+        <select data-param="baseline">
+          <option value="head" data-i18n="p4_asset_diff_baseline_head">服务器最新（headRev）</option>
+          <option value="have" data-i18n="p4_asset_diff_baseline_have">签出基线（haveRev）</option>
+        </select>
+      </div>
+      <div class="asset-diff-field grow asset-diff-revisions-only" hidden>
+        <label for="asset-diff-depot-file" data-i18n="p4_asset_diff_depot_file">P4 Depot 文件</label>
+        <input id="asset-diff-depot-file" type="text" data-param="depot_file" placeholder="//depot/Audio/Android/Bank.bnk" autocomplete="off">
+      </div>
+      <div class="asset-diff-field asset-diff-revisions-only" hidden>
+        <label for="asset-diff-base-rev" data-i18n="p4_asset_diff_base_rev">基准版本号</label>
+        <input id="asset-diff-base-rev" type="text" inputmode="numeric" data-param="base_rev" autocomplete="off">
+      </div>
+      <div class="asset-diff-field asset-diff-revisions-only" hidden>
+        <label for="asset-diff-target-rev" data-i18n="p4_asset_diff_target_rev">目标版本号</label>
+        <input id="asset-diff-target-rev" type="text" inputmode="numeric" data-param="target_rev" autocomplete="off">
+      </div>
+      <div class="asset-diff-field asset-diff-revisions-only grow" hidden>
+        <label for="asset-diff-manifest-depot" data-i18n="p4_asset_diff_manifest_depot">历史清单 Depot 路径（可选）</label>
+        <input id="asset-diff-manifest-depot" type="text" data-param="manifest_depot_file" placeholder="//depot/Audio/Android/SoundbanksInfo.xml" autocomplete="off">
+      </div>
+      <div class="asset-diff-field grow">
+        <label for="asset-diff-workspace-path" data-i18n="p4_asset_diff_workspace">Content 根目录</label>
+        <div class="inline-row">
+          <input id="asset-diff-workspace-path" type="text" class="grow" data-param="p4_workspace" data-i18n-placeholder="p4_asset_diff_workspace_placeholder">
+          <button class="btn" data-tool-action="browse-workspace" data-i18n="p4_asset_diff_browse">浏览</button>
+        </div>
+      </div>
+      <div class="asset-diff-field grow asset-diff-workspace-only">
+        <label data-i18n="p4_asset_diff_wwise_project">Wwise 工程</label>
+        <div class="inline-row">
+          <input type="text" class="grow" data-param="wwise_project" data-i18n-placeholder="p4_asset_diff_wwise_project_placeholder">
+          <button class="btn" data-tool-action="browse-wproj" data-i18n="p4_asset_diff_browse">浏览</button>
+        </div>
+      </div>
+      <div class="asset-diff-field grow asset-diff-workspace-only">
+        <label data-i18n="p4_asset_diff_projects">候选工程</label>
+        <input type="text" data-param="wwise_projects" data-i18n-placeholder="p4_asset_diff_projects_hint">
+      </div>
+      <div class="asset-diff-field grow asset-diff-workspace-only">
+        <label data-i18n="p4_asset_diff_manifest_root">平台清单根目录</label>
+        <input type="text" data-param="soundbanks_root" data-i18n-placeholder="p4_asset_diff_manifest_hint">
+      </div>
+      <div class="asset-diff-field asset-diff-p4-only">
+        <label data-i18n="p4_asset_diff_server">P4 服务器</label>
+        <input type="text" data-param="p4_port" data-i18n-placeholder="p4_asset_diff_server_placeholder">
+      </div>
+      <div class="asset-diff-field asset-diff-p4-only">
+        <label data-i18n="p4_asset_diff_client">P4 Client</label>
+        <input type="text" data-param="p4_client" data-i18n-placeholder="p4_asset_diff_client_placeholder">
+      </div>
+    </div>
+    <div class="asset-diff-actions">
+      <button class="btn ghost" data-tool-action="help" data-i18n="tool_help">工具说明</button>
+      <button class="btn asset-diff-workspace-only" data-tool-action="refresh" data-i18n="p4_asset_diff_refresh">刷新</button>
+    </div>
+  </div>
+  <div class="asset-diff-run-row">
+    <div class="asset-diff-revisions-only asset-diff-history-controls" hidden>
+      <label for="asset-diff-history-limit" data-i18n="p4_asset_diff_history_limit">最近版本数</label>
+      <input id="asset-diff-history-limit" class="asset-diff-history-limit" data-param="history_limit" type="text" inputmode="numeric" value="50" autocomplete="off">
+      <button class="btn" data-tool-action="history" data-i18n="p4_asset_diff_history_fetch">查询版本</button>
+    </div>
+    <label class="check"><input type="checkbox" data-param="technical"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="p4_asset_diff_show_technical">显示 Short ID、哈希等技术细节</span></label>
+    <div class="grow"></div>
+    <button class="btn primary" data-tool-action="run" data-i18n="p4_asset_diff_scan">扫描差异</button>
+    <button class="btn asset-diff-workspace-only" data-tool-action="unpack" data-i18n="p4_asset_diff_unpack">二进制解包</button>
+    <button class="btn" data-tool-action="clear" data-i18n="p4_asset_diff_clear">清空</button>
+    <button class="btn" data-tool-action="export" data-i18n="p4_asset_diff_export" disabled>导出 CSV</button>
+  </div>
+  <div class="hint asset-diff-hint" data-i18n="p4_asset_diff_auto_scope">无需选择 BNK。点「刷新」从当前 Wwise 工程填充路径；版本库可切换 Perforce、SVN 或 Git。</div>
+</div>
+<div id="asset-diff-workspace" class="is-empty is-idle asset-diff-workspace">
+  <details id="asset-diff-history" class="asset-diff-history" hidden>
+    <summary id="asset-diff-history-message" aria-live="polite"></summary>
+    <div id="asset-diff-history-content" class="asset-diff-history-content" hidden>
+      <input id="asset-diff-history-filter" class="asset-diff-history-filter" type="text" autocomplete="off" data-i18n-placeholder="p4_asset_diff_history_filter">
+      <div class="asset-diff-history-scroll">
+        <table class="preview-table">
+          <thead><tr>
+            <th data-i18n="p4_asset_diff_pick_base">基准</th>
+            <th data-i18n="p4_asset_diff_pick_target">目标</th>
+            <th data-i18n="p4_asset_diff_history_rev">版本 / CL</th>
+            <th data-i18n="p4_asset_diff_history_change">提交记录（UTC）</th>
+          </tr></thead>
+          <tbody id="asset-diff-history-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+  <div id="asset-diff-status" class="asset-diff-status" hidden></div>
+  <div id="asset-diff-empty" class="asset-diff-empty">
+    <div class="asset-diff-empty-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="18" r="3"/>
+        <circle cx="6" cy="6" r="3"/>
+        <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+        <path d="M11 18H8a2 2 0 0 1-2-2V9"/>
+      </svg>
+    </div>
+    <div class="asset-diff-empty-title asset-diff-empty-idle" data-i18n="p4_asset_diff_empty_title">还没有扫描结果</div>
+    <div class="asset-diff-empty-title asset-diff-empty-scanned" data-i18n="p4_asset_diff_empty_none">没有可显示的差异</div>
+    <ol class="asset-diff-empty-steps asset-diff-workspace-only">
+      <li data-i18n="p4_asset_diff_empty_step_1">连接 Wwise</li>
+      <li data-i18n="p4_asset_diff_empty_step_2">点「刷新」填充路径</li>
+      <li data-i18n="p4_asset_diff_empty_step_3">点「扫描差异」</li>
+    </ol>
+    <ol class="asset-diff-empty-steps asset-diff-revisions-only" hidden>
+      <li data-i18n="p4_asset_diff_history_step_1">输入单个 BNK 的 Depot 路径</li>
+      <li data-i18n="p4_asset_diff_history_step_2">填写两个文件版本号</li>
+      <li data-i18n="p4_asset_diff_compare">比较版本</li>
+    </ol>
+  </div>
+  <div id="asset-diff-table" class="asset-diff-table" hidden>
+    <table class="preview-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div id="asset-diff-locate" class="hint asset-diff-locate" hidden data-i18n="p4_asset_diff_locate_hint">提示：双击已解析的差异行，可直接在运行中的 Wwise Project Explorer 定位对象。</div>
+</div>

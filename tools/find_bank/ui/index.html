@@ -1,0 +1,29 @@
+<div class="sentence">
+  <span data-i18n="find_bank_label">ShortID:</span>
+  <input type="text" data-param="shortid" placeholder="e.g. 1355168291">
+  <span data-i18n="find_bank_scope_label">范围:</span>
+  <select data-param="scope">
+    <option value="all" data-i18n="find_bank_scope_all">全部对象</option>
+    <option value="soundbank" data-i18n="find_bank_scope_soundbank">SoundBank</option>
+    <option value="event" data-i18n="find_bank_scope_event">Event</option>
+    <option value="actor_mixer" data-i18n="find_bank_scope_actor_mixer">Actor-Mixer</option>
+    <option value="music" data-i18n="find_bank_scope_music">Interactive Music</option>
+    <option value="bus" data-i18n="find_bank_scope_bus">Bus</option>
+    <option value="game_sync" data-i18n="find_bank_scope_game_sync">Game Sync</option>
+    <option value="auxiliary" data-i18n="find_bank_scope_auxiliary">辅助对象</option>
+  </select>
+</div>
+<div class="inline-row">
+  <button type="button" class="btn ghost" data-audio-nav="event_audio_query" data-i18n="audio_query_open">事件与音源查询</button>
+</div>
+<template data-wwu-options>
+  <p><label><span data-i18n="find_bank_media_file">SoundBank 文件 (.bnk)</span>
+    <input type="text" data-wwu-option="bank_file" autocomplete="off">
+  </label> <button class="btn" data-tool-action="browse-wwu-bank" data-i18n="wwu_browse">浏览</button></p>
+  <p><label><span data-i18n="find_bank_media_platform_label">工程平台名称</span>
+    <input type="text" data-wwu-option="platform" placeholder="Windows / Android" autocomplete="off">
+  </label></p>
+  <p><label><span data-i18n="find_bank_media_manifest">同平台 SoundbanksInfo.xml（可选）</span>
+    <input type="text" data-wwu-option="soundbanks_info" autocomplete="off">
+  </label> <button class="btn" data-tool-action="browse-wwu-info" data-i18n="wwu_browse">浏览</button></p>
+</template>

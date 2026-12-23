@@ -1,0 +1,27 @@
+<div class="sentence">
+  <span data-i18n="check_mono_check_prefix">检查选中对象及其子对象对应的原始音频资源文件是否为</span>
+  <select data-param="target_channels">
+    <option value="mono" data-i18n="check_mono_target_mono">单声道</option>
+    <option value="stereo" data-i18n="check_mono_target_stereo">立体声</option>
+  </select>
+  <span data-i18n="check_mono_check_suffix">。</span>
+</div>
+<div class="sentence">
+  <span data-i18n="check_mono_convert">并可选以</span>
+  <select data-param="convert_mode">
+    <option value="downmix" data-i18n="check_mono_downmix">下混合</option>
+    <option value="left" data-i18n="check_mono_left_channel">保留左声道</option>
+    <option value="right" data-i18n="check_mono_right_channel">保留右声道</option>
+  </select>
+  <span data-i18n="check_mono_convert_suffix">的方式转换不符合要求的立体声对象。</span>
+</div>
+<template data-wwu-options>
+  <p><label><span data-i18n="check_mono_wwu_mode">离线 WAV 操作</span>
+    <select data-wwu-mode>
+      <option value="check" data-i18n="check_mono_wwu_convert">检查声道并预览转换</option>
+      <option value="pending" data-i18n="check_mono_wwu_pending">列出待恢复的 Sound GUID</option>
+      <option value="restore" data-i18n="check_mono_wwu_restore">预览恢复整批 WAV</option>
+    </select>
+  </label></p>
+  <p class="hint" data-i18n="check_mono_wwu_hint">转换或恢复会修改 Originals 下的 WAV。恢复时请提供同一批次的全部 Sound GUID。</p>
+</template>

@@ -1,0 +1,7 @@
+{
+  "tool.event_audio_query.name": "Event and audio source lookup",
+  "tool.event_audio_query.desc": "Trace Event, WAV and UE paths to potential playback targets, attenuation and Bank membership.",
+  "tool.event_audio_query.help": "One Event name, Event GUID, WAV or UE path per line. WWU reads the saved project. WAAPI reads the current session. UE names are hints, not proof of binding. Containers yield potential playback paths. Unknown Bank membership does not imply exclusion.",
+  "event_audio_query_summary": "{0} inputs, {1} links, {2} inputs need review.",
+  "event_audio_query_columns": "Input|Match|Event|Action type|Target|Sound|Source|Language|WAV path|Positioning|Attenuation|Min volume distance|Min volume|Original (s)|Trim begin|Trim end|Trimmed (s)|Banks|Bank evidence|Status|Event GUID|Sound GUID|Source GUID"
+}

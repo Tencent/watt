@@ -1,0 +1,52 @@
+<div class="field">
+  <div class="inline-row">
+    <button class="btn primary" data-tool-action="absorb" data-i18n="property_copy_absorb_btn">吸取属性</button>
+    <button class="btn" data-tool-action="compare" data-i18n="property_copy_compare_btn">预览差异</button>
+    <button class="btn" data-tool-action="apply" data-i18n="property_copy_apply_btn">应用快照</button>
+    <button class="btn ghost" data-tool-action="check-all" data-i18n="property_copy_apply_check_all">全选</button>
+    <button class="btn ghost" data-tool-action="check-none" data-i18n="property_copy_apply_check_none">全不选</button>
+    <button class="btn ghost" data-tool-action="check-changed" data-i18n="property_copy_apply_check_changed">仅差异项</button>
+  </div>
+</div>
+<div class="field">
+  <label data-i18n="property_copy_snapshot_label">快照：</label>
+  <select id="prop-snapshot-combo" data-param="snapshot_selected"></select>
+  <div class="inline-row">
+    <input type="text" id="prop-snapshot-name" data-param="snapshot_name" data-i18n-placeholder="property_copy_snapshot_name_placeholder">
+    <button class="btn" data-tool-action="save_snapshot" data-i18n="property_copy_save_snapshot">保存</button>
+    <button class="btn ghost" data-tool-action="delete_snapshot" data-i18n="property_copy_delete_snapshot">删除</button>
+  </div>
+  <div id="prop-snapshot-meta" class="hint" data-i18n="property_copy_preview_target_none">当前预览：未预览</div>
+  <div class="field-tree">
+    <table class="preview-table prop-compare">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="field" data-i18n="property_copy_col_property">Field</th>
+          <th class="snapshot" data-i18n="property_copy_col_snapshot">快照值</th>
+          <th class="current" data-i18n="property_copy_col_current">当前值</th>
+        </tr>
+      </thead>
+      <tbody id="prop-field-tree"></tbody>
+    </table>
+  </div>
+</div>
+<template data-wwu-options data-wwu-target-label="property_copy_wwu_targets">
+  <p><label><span data-i18n="property_copy_wwu_mode">离线属性操作</span>
+    <select data-wwu-mode>
+      <option value="compare" data-i18n="property_copy_wwu_compare">仅比较</option>
+      <option value="apply" data-i18n="property_copy_wwu_apply">预览复制并确认写入</option>
+    </select>
+  </label></p>
+  <p><label><span data-i18n="property_copy_wwu_source">源 Sound GUID</span>
+    <input type="text" data-wwu-option="source_id" autocomplete="off">
+  </label></p>
+  <p data-i18n="property_copy_wwu_fields">仅比较或复制勾选的全局属性</p>
+  <div class="wwu-fields">
+    <label><input type="checkbox" data-wwu-field="property:Volume" checked> Volume</label>
+    <label><input type="checkbox" data-wwu-field="property:Pitch"> Pitch</label>
+    <label><input type="checkbox" data-wwu-field="property:Lowpass"> Lowpass</label>
+    <label><input type="checkbox" data-wwu-field="property:Highpass"> Highpass</label>
+    <label><input type="checkbox" data-wwu-field="property:MakeUpGain"> MakeUpGain</label>
+  </div>
+</template>

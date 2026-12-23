@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>WATT Build Tool</title>
+<link rel="icon" href="/webui/static/watt.png">
+<link rel="stylesheet" href="/webui/static/watt.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="titlebar" id="titlebar">
+    <div class="brand">
+      <span class="logo"><img class="app-logo" src="/webui/static/watt.png" alt="WATT"></span>
+      <span>WATT Build Tool</span>
+      <span class="sub">打包构建</span>
+    </div>
+    <span class="build-pill idle" id="build-pill">就绪</span>
+    <div class="spacer"></div>
+    <button class="tb-btn theme-switch" id="tb-theme" title="切换主题">
+      <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="8" cy="8" r="2.5"/>
+        <path d="M8 1.6v1.7M8 12.7v1.7M1.6 8h1.7M12.7 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M3.3 12.7l1.2-1.2M11.5 4.5l1.2-1.2"/>
+      </svg>
+      <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="tb-btn tb-min" id="tb-min" title="最小化">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 8h9"/></svg>
+    </button>
+    <button class="tb-btn tb-max" id="tb-max" title="最大化">
+      <svg class="ic-max" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></svg>
+      <svg class="ic-restore" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="display:none"><path d="M5.5 5.5v-1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1M3.5 5.5h6a1 1 0 0 1 1 1v6h-6a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="tb-btn close" id="tb-close" title="关闭">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </header>
+
+  <div class="main">
+    <div class="build-page">
+      <div class="build-layout">
+
+        <div class="build-params">
+          <div class="card panel enter-item">
+            <div class="panel-head">
+              <div class="panel-title">打包模式</div>
+            </div>
+            <div class="mode-grid" id="mode-grid">
+              <button type="button" class="mode-card active installer-mode" data-mode="installer" id="mode-installer">
+                <div class="t">安装程序 + ZIP</div>
+                <div class="s">当前用户安装，构建需要 Inno Setup 6</div>
+              </button>
+              <button type="button" class="mode-card" data-mode="zip" id="mode-zip">
+                <div class="t">仅 ZIP</div>
+                <div class="s">解压使用，适合 Agent</div>
+              </button>
+              <button type="button" class="mode-card" data-mode="portable" id="mode-portable">
+                <div class="t">兼容单文件</div>
+                <div class="s">每次启动解压 EXE</div>
+              </button>
+            </div>
+            <div class="inno-status" id="inno-status" hidden></div>
+          </div>
+
+          <div class="card panel enter-item">
+            <div class="panel-head">
+              <div class="panel-title">版本与输出</div>
+            </div>
+            <div class="field">
+              <label for="custom-version">自定义版本号</label>
+              <input type="text" id="custom-version" placeholder="留空则使用项目版本">
+              <div class="hint" id="output-preview">—</div>
+            </div>
+          </div>
+
+          <div class="card panel enter-item">
+            <div class="panel-head">
+              <div class="panel-title">路径</div>
+            </div>
+            <div class="field">
+              <label for="build-path">WATT 主程序目录</label>
+              <div class="path-row">
+                <input type="text" id="build-path" placeholder="留空则自动检测 app_main.py">
+                <button type="button" class="btn sm browse-path" id="browse-build">浏览</button>
+              </div>
+              <div class="hint" id="build-path-status"></div>
+            </div>
+            <div class="field">
+              <label for="output-path">打包输出目录</label>
+              <div class="path-row">
+                <input type="text" id="output-path" placeholder="留空则使用默认 release 目录">
+                <button type="button" class="btn sm browse-path" id="browse-output">浏览</button>
+              </div>
+              <div class="hint" id="output-path-status"></div>
+            </div>
+          </div>
+
+          <details class="card panel enter-item build-advanced" id="advanced">
+            <summary class="advanced-summary">高级选项</summary>
+            <div class="advanced-body">
+              <label class="check">
+                <input type="checkbox" id="clean-cb" checked>
+                <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span>
+                <span>清理缓存（删除旧的 build 和 dist）</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="verify-cb" checked>
+                <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span>
+                <span>构建后验证</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="report-cb" checked>
+                <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span>
+                <span>生成构建报告</span>
+              </label>
+              <div class="field">
+                <label for="keep-history">保留历史版本数</label>
+                <input type="number" id="keep-history" min="1" max="50" value="10">
+              </div>
+              <div class="field">
+                <label for="inno-path">Inno Setup iscc.exe</label>
+                <div class="path-row">
+                  <input type="text" id="inno-path" placeholder="留空则自动检测">
+                  <button type="button" class="btn sm browse-path" id="browse-inno">浏览</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="card panel enter-item history-card">
+            <div class="panel-head">
+              <div class="panel-title">最近构建</div>
+              <button type="button" class="btn sm ghost" id="open-output">打开输出目录</button>
+            </div>
+            <div class="history-list" id="history-list">
+              <div class="history-empty">暂无构建记录</div>
+            </div>
+          </div>
+
+          <div class="card exec-bar enter-item">
+            <button type="button" class="btn ghost" id="btn-help">帮助</button>
+            <div class="grow"></div>
+            <button type="button" class="btn danger" id="btn-stop" disabled>停止</button>
+            <button type="button" class="btn primary" id="btn-build">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3l7 5-7 5V3z" stroke-linejoin="round"/></svg>
+              <span>开始构建</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card log-panel enter-item">
+          <div class="log-head">
+            <span class="t">构建日志</span>
+            <div class="grow"></div>
+            <div class="log-progress hidden" id="log-progress">
+              <div class="log-progress-bar"><i id="log-progress-fill"></i></div>
+              <span class="log-progress-label" id="log-progress-label">0%</span>
+            </div>
+            <button type="button" class="btn sm ghost" id="btn-clear-log">清空</button>
+            <button type="button" class="btn sm ghost" id="btn-save-log">导出</button>
+          </div>
+          <div class="log-body" id="log-body"><span class="log-empty">暂无日志</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="resize-frame" id="resize-frame" aria-hidden="true">
+  <div class="rz n" data-edge="n"></div>
+  <div class="rz s" data-edge="s"></div>
+  <div class="rz e" data-edge="e"></div>
+  <div class="rz w" data-edge="w"></div>
+  <div class="rz ne" data-edge="ne"></div>
+  <div class="rz nw" data-edge="nw"></div>
+  <div class="rz se" data-edge="se"></div>
+  <div class="rz sw" data-edge="sw"></div>
+</div>
+
+<div class="modal-overlay" id="help-overlay" hidden>
+  <div class="modal modal-wide help-modal" role="dialog" aria-modal="true">
+    <div class="help-modal-head">
+      <div class="modal-title">使用帮助</div>
+      <button type="button" class="btn sm ghost" id="help-close">关闭</button>
+    </div>
+    <div class="help-body" id="help-body"></div>
+  </div>
+</div>
+
+<div class="tips" id="tips" aria-live="polite"></div>
+<script src="build.js"></script>
+</body>
+</html>

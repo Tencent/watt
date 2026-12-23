@@ -1,0 +1,12 @@
+{
+    "typeCheckingMode": "basic",
+    "reportMissingTypeStubs": false,
+    "reportUnknownMemberType": false,
+    "reportUnknownArgumentType": false,
+    "reportUnknownVariableType": false,
+    "reportUnknownParameterType": false,
+    "reportImplicitOverride": false,
+    "reportUnusedCallResult": false,
+    "reportPrivateUsage": false,
+    "reportAny": false
+}

@@ -1,0 +1,20 @@
+{
+  "check_bus_title": "检查输出总线",
+  "check_bus_direct_only": "仅检查直接路由，跳过继承项",
+  "check_bus_hint": "检查选中对象是否错误地发送到 Master Audio Bus",
+  "check_bus_param_prefix": "检查",
+  "check_bus_scope_project": "完整工程",
+  "check_bus_scope_selection": "选中对象及其子对象",
+  "check_bus_param_suffix": "中是否存在发送到 Master Audio Bus 的对象。",
+  "check_bus_scope_project_log": "检查范围：完整工程",
+  "check_bus_master_bus": "发送到Master Bus: {} 个",
+  "check_bus_correct": "配置正确: {} 个",
+  "check_bus_no_issue": "未发现发送到 Master Audio Bus 的对象",
+  "check_bus_incomplete": "{} 个对象发送到 Master Audio Bus，另有 {} 个未核验。首个未核验对象为 {}。",
+  "check_bus_scope_failed": "未能核验检查范围。{}",
+  "check_bus_export_msg": "发现 {} 个对象发送至 Master Audio Bus，是否导出详细报告？",
+  "check_bus_label": "检查是否错误发送到Master Bus",
+  "tool.check_bus.name": "顶层总线错误发送审查",
+  "tool.check_bus.desc": "扫描发送到 Master Audio Bus 的对象",
+  "tool.check_bus.help": "【顶层总线错误发送审查】\n\n功能说明：\n检查完整工程或选中对象及其子对象中，是否存在发送到 Master Audio Bus 的对象。\n\n使用方法：\n1. 选择检查范围：完整工程 / 选中对象及其子对象\n2. 如果选择选中对象范围，请在Wwise中选中要检查的对象或文件夹\n3. 点击\"执行\"按钮\n\n检查规则：\n- 检测对象的OutputBus和OverrideOutput属性\n- 实际发送到 Master Audio Bus 的对象会被视为问题对象\n- 日志和导出报告会显示对象当前实际发送的 Bus\n\n执行效果：\n- 按所选范围遍历对象\n- 输出发送到 Master Audio Bus 的对象列表\n- 询问是否导出详细报告\n\n适用场景：\n- 检查音频对象是否绕过了总线路由限制\n- 确保对象通过正确的总线层级输出\n\nWWU 离线只读检查\n选择已保存且版本受支持的 Wwise 工程，指定 Sound GUID。CLI 使用 behavior.backend=wwu、tool_params.project_file 和 target.ids。省略 scope 和 include_descendants，无需连接 Wwise。无法核验的对象列入 plan.unverified。\n\n两种模式默认检查实际生效的输出总线，包括继承的路由。启用“仅检查直接路由”或设置 tool_params.bus_direct_only=true 可跳过继承项。"
+}

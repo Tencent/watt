@@ -1,0 +1,17 @@
+<div class="field">
+  <label><span data-i18n="check_streaming_event_scope">检查范围</span>
+    <select data-param="event_actions">
+      <option value="off" data-i18n="check_streaming_scope_direct">对象及其子项</option>
+      <option value="all" data-i18n="check_streaming_scope_events">Event 或文件夹的所有动作目标（只读）</option>
+      <option value="play" data-i18n="check_streaming_scope_play">Event 或文件夹的 Play 目标（只读）</option>
+    </select>
+  </label>
+</div>
+<template data-wwu-options data-wwu-target-label="check_streaming_scope_guids"></template>
+<div class="sentence">
+  <span data-i18n="check_streaming_param_prefix">检查选中对象及其所有子对象中，音频资源长度不小于</span>
+  <input type="number" data-param="threshold" value="5" min="1" max="999">
+  <span data-i18n="check_streaming_param_middle">秒的对象是否勾选了流媒体设置。</span>
+  <span data-i18n="check_streaming_param_suffix">可同时检查零延迟。</span>
+</div>
+<label class="check"><input type="checkbox" data-param="check_zerolatency" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="check_streaming_check_zerolatency">同时检查是否勾选了零延迟。</span></label>

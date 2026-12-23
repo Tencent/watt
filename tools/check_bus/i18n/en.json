@@ -1,0 +1,20 @@
+{
+  "check_bus_title": "Check Output Bus",
+  "check_bus_direct_only": "Check direct routes only and skip inherited routes",
+  "check_bus_hint": "Check if selected objects incorrectly route to Master Audio Bus",
+  "check_bus_param_prefix": "Check",
+  "check_bus_scope_project": "Full project",
+  "check_bus_scope_selection": "selected objects and descendants",
+  "check_bus_param_suffix": "for objects routed to Master Audio Bus.",
+  "check_bus_scope_project_log": "Scope: full project",
+  "check_bus_master_bus": "Routed to Master Bus: {}",
+  "check_bus_correct": "Correctly configured: {}",
+  "check_bus_no_issue": "No objects routed to Master Audio Bus found",
+  "check_bus_incomplete": "{} routed to Master Audio Bus, {} unverified. First unverified ID is {}.",
+  "check_bus_scope_failed": "Could not verify the target scope. {}",
+  "check_bus_export_msg": "Found {} object(s) routed to Master Audio Bus. Export detailed report?",
+  "check_bus_label": "Check incorrect Master Bus output",
+  "tool.check_bus.name": "Bus Routing Auditor",
+  "tool.check_bus.desc": "Detect objects routed to Master Audio Bus",
+  "tool.check_bus.help": "【Bus Routing Auditor】\n\nDescription:\nCheck the full project or selected objects and their descendants for objects routed to Master Audio Bus.\n\nUsage:\n1. Choose the scan scope: Full project / selected objects and descendants\n2. If using the selected-object scope, select objects or folders to check in Wwise\n3. Click the \"Execute\" button\n\nCheck Rules:\n- Detect OutputBus and OverrideOutput properties\n- Objects whose actual Output Bus is Master Audio Bus are flagged\n- Logs and exported reports show the actual Bus for each object\n\nEffect:\n- Iterates through objects in the selected scope\n- Outputs a list of objects routed to Master Audio Bus\n- Asks whether to export a detailed report\n\nUse Cases:\n- Check if audio objects bypass bus routing restrictions\n- Ensure objects output through the correct bus hierarchy\n\nRead-only WWU check\nChoose a saved project from a supported Wwise build and provide Sound GUIDs. For the CLI, set behavior.backend=wwu, tool_params.project_file and target.ids. Omit scope and include_descendants. This works without a Wwise connection. See plan.unverified for unresolved objects.\n\nBoth modes check effective output routes by default, including inherited routes. To skip inherited routes, select the direct routes option or set tool_params.bus_direct_only=true."
+}

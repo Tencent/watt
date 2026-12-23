@@ -1,0 +1,29 @@
+<div class="field">
+  <div class="inline-row">
+    <button class="btn" data-tool-action="refresh" data-i18n="platform_unrandomize_refresh_platforms">刷新平台</button>
+    <button class="btn ghost" data-tool-action="select-all" data-i18n="platform_unrandomize_select_all_platforms">全选</button>
+    <button class="btn ghost" data-tool-action="clear" data-i18n="platform_unrandomize_clear_platforms">全不选</button>
+    <button class="btn primary" data-tool-action="scan" data-i18n="platform_unrandomize_scan_btn">扫描</button>
+  </div>
+  <p class="hint" data-i18n="platform_unrandomize_online_hint">在线扫描只列出候选容器。保存并关闭工程后，在下方预览 WWU，核对改动后确认写入。</p>
+</div>
+<div class="field">
+  <label data-i18n="platform_unrandomize_section_platforms">目标平台</label>
+  <div id="platform-list" class="field-tree"></div>
+</div>
+<div class="field">
+  <label data-i18n="platform_unrandomize_project_file_label">Wwise 工程文件</label>
+  <div class="inline-row">
+    <input type="text" class="grow" data-param="project_file" id="platform-project-file" data-i18n-placeholder="platform_unrandomize_project_file_placeholder">
+    <button class="btn" data-tool-action="browse-project" data-i18n="platform_unrandomize_project_file_browse">浏览...</button>
+  </div>
+</div>
+<div class="field">
+  <label data-i18n="platform_unrandomize_section_preview">预览</label>
+  <div id="platform-plans" class="mono hint">—</div>
+</div>
+<template data-wwu-options data-wwu-target-label="wwu_direct_containers">
+  <p><label><span data-i18n="wwu_platforms">平台名或 GUID（每行一个）</span>
+    <textarea data-wwu-list="platforms" rows="2"></textarea>
+  </label></p>
+</template>

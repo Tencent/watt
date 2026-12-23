@@ -1,0 +1,42 @@
+<div class="rule-list">
+  <div class="rule-row">
+    <div>
+      <div class="rule-title" data-i18n="smart_review_suite_check_volume">音量推子位置审查</div>
+      <div class="hint" data-i18n="smart_review_suite_check_volume_desc">检查所选范围内具有 Volume 属性的对象，确认音量推子是否保持在初始的 0 dB 位置；非 0 dB 项可自动重置。</div>
+    </div>
+    <label class="switch"><input type="checkbox" data-param="check_volume" checked><span class="track"></span></label>
+  </div>
+  <div class="rule-row">
+    <div>
+      <div class="rule-title" data-i18n="smart_review_suite_check_bus">顶层总线错误发送审查</div>
+      <div class="hint" data-i18n="smart_review_suite_check_bus_desc">检查最终发送到 Master Audio Bus 的对象，默认包括从父级继承路由的对象。</div>
+      <label class="check" style="margin-top:8px"><input type="checkbox" data-param="bus_direct_only"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="smart_review_suite_bus_direct_only">仅检查直接路由</span></label>
+    </div>
+    <label class="switch"><input type="checkbox" data-param="check_bus" checked><span class="track"></span></label>
+  </div>
+  <div class="rule-row">
+    <div>
+      <div class="rule-title" data-i18n="smart_review_suite_check_streaming">流媒体配置审查</div>
+      <div class="sentence" style="margin-top:6px">
+        <span data-i18n="smart_review_suite_streaming_desc_prefix">检查音频资源长度不小于</span>
+        <input type="number" data-param="streaming_threshold" value="5" min="1" max="999">
+        <span data-i18n="smart_review_suite_seconds">秒</span>
+        <span data-i18n="smart_review_suite_streaming_desc_after_threshold">的 Sound 是否勾选 Streaming 设置；</span>
+      </div>
+      <label class="check" style="margin-top:8px"><input type="checkbox" data-param="check_zerolatency" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="smart_review_suite_check_zerolatency">同时检查是否勾选了零延迟。</span></label>
+    </div>
+    <label class="switch"><input type="checkbox" data-param="check_streaming" checked><span class="track"></span></label>
+  </div>
+  <div class="rule-row">
+    <div>
+      <div class="rule-title" data-i18n="smart_review_suite_check_concurrency">并发限制审查</div>
+      <div class="hint" data-i18n="smart_review_suite_check_concurrency_desc">递归回溯所选范围内的 Sound SFX，检查对象自身及其所有祖先是否启用 UseMaxSoundPerInstance；整条链都没有并发限制时标记为无保护。</div>
+    </div>
+    <label class="switch"><input type="checkbox" data-param="check_concurrency" checked><span class="track"></span></label>
+  </div>
+</div>
+<div class="sentence" style="margin-top:12px">
+  <span data-i18n="smart_review_suite_scope_label">审查范围:</span>
+  <label class="check"><input type="checkbox" data-param="include_selected" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="smart_review_suite_scope_selected">选中对象本身</span></label>
+  <label class="check"><input type="checkbox" data-param="include_children" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="smart_review_suite_scope_children">选中对象的子对象</span></label>
+</div>

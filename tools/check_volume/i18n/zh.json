@@ -1,0 +1,21 @@
+{
+  "check_volume_check_selected": "选中的对象本身",
+  "check_volume_check_children": "以及选中对象的子对象",
+  "check_volume_title": "检查音量推子归零",
+  "check_volume_no_issue": "所有对象的音量推子均为 0，无需修复",
+  "check_volume_zero": "音量推子为 0 的对象 ({0} 个):",
+  "check_volume_non_zero": "音量推子非 0 的对象 ({0} 个):",
+  "check_volume_reset_complete": "音量推子重置完成: 成功 {0}/{1}",
+  "check_volume_selection_filter": "按勾选过滤: 将重置 {0} 个，跳过未勾选的 {1} 个",
+  "check_volume_selection_empty": "未勾选任何需要重置的对象，本次不做修改",
+  "export_report_volume": "发现 {0} 个对象的音量推子需要重置",
+  "check_volume_prefix": "检查",
+  "check_volume_selected_only": "选中对象本身",
+  "check_volume_include_children": "以及选中对象的子对象",
+  "check_volume_suffix": "的音量推子是否在初始的 0 dB 位置上",
+  "check_volume_label": "3. 检查音量推子是否重置",
+  "check_volume_auto_reset": "无需确认，自动重置推子",
+  "tool.check_volume.name": "音量推子位置审查",
+  "tool.check_volume.desc": "扫描并重置不为 0dB的音量推子",
+  "tool.check_volume.help": "【重置音量推子工具】\n\n功能说明：\n检查并重置选中对象的音量推子（Volume属性）为0 dB。\n\n使用方法：\n1. 在Wwise中选中要检查的对象\n2. 选择检测范围：\n   - 选中的对象：仅检测直接选中的对象\n   - 选中对象的子对象：检测选中对象的所有子对象\n3. 可选：勾选\"无需确认，自动重置推子\"复选框\n4. 点击\"执行\"按钮\n\n执行效果：\n- 遍历选中范围内所有具有Volume属性的对象\n- 输出音量非0的对象列表\n- 如果勾选该选项，会自动将音量重置为0\n- 未勾选时询问是否导出详细报告\n\n适用场景：\n- 批量重置音量推子到默认值\n- 清理不需要的音量调整\n- 统一音量设置"
+}

@@ -1,0 +1,211 @@
+<div class="inline-row">
+  <button class="btn" type="button" id="refwizard-start" data-i18n="refwizard_start">从参考对象生成 WWU 草案</button>
+  <span class="hint" data-i18n="refwizard_start_hint">使用已保存工程和录音文件</span>
+</div>
+<div class="form-grid">
+  <div class="field wide">
+    <label data-i18n="smart_reference_copy_actor_parent">Actor 新位置</label>
+    <div class="inline-row">
+      <input type="text" data-param="actor_parent_path" style="flex:1;min-width:0;width:auto">
+      <button type="button" class="btn" data-tool-action="get-path" data-target="actor" data-i18n="smart_reference_copy_get_path">获取路径</button>
+    </div>
+  </div>
+  <div class="field wide">
+    <label data-i18n="smart_reference_copy_event_parent">Event 新位置</label>
+    <div class="inline-row">
+      <input type="text" data-param="event_parent_path" style="flex:1;min-width:0;width:auto">
+      <button type="button" class="btn" data-tool-action="get-path" data-target="event" data-i18n="smart_reference_copy_get_path">获取路径</button>
+    </div>
+  </div>
+  <div class="field wide">
+    <label data-i18n="smart_reference_copy_bank_parent">Bank 新位置</label>
+    <div class="inline-row">
+      <input type="text" data-param="bank_parent_path" style="flex:1;min-width:0;width:auto">
+      <button type="button" class="btn" data-tool-action="get-path" data-target="bank" data-i18n="smart_reference_copy_get_path">获取路径</button>
+    </div>
+  </div>
+  <div class="field">
+    <label data-i18n="smart_reference_copy_search">字段查找</label>
+    <input type="text" data-param="search" data-i18n-placeholder="smart_reference_copy_search_placeholder">
+  </div>
+  <div class="field wide">
+    <label data-i18n="smart_reference_copy_replace">替换为</label>
+    <input type="text" data-param="replace" data-i18n-placeholder="smart_reference_copy_replace_placeholder">
+  </div>
+</div>
+<div class="field" style="margin-top:8px">
+  <div id="refcopy-summary" class="hint" data-i18n="smart_reference_copy_no_scan_results">扫描后将在下方分别展示 Object、Event、SoundBank。</div>
+</div>
+<div class="field">
+  <label id="refcopy-objects-title">Object</label>
+  <div class="field-tree" id="refcopy-objects">
+    <table class="preview-table">
+      <thead>
+        <tr>
+          <th data-i18n="smart_reference_copy_table_name">名称</th>
+          <th data-i18n="smart_reference_copy_table_type">类型</th>
+          <th data-i18n="smart_reference_copy_table_source_path">源路径</th>
+          <th data-i18n="smart_reference_copy_table_target_path">目标路径</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<div class="field">
+  <label id="refcopy-events-title">Event</label>
+  <div class="field-tree" id="refcopy-events">
+    <table class="preview-table">
+      <thead>
+        <tr>
+          <th data-i18n="smart_reference_copy_table_name">名称</th>
+          <th data-i18n="smart_reference_copy_table_type">类型</th>
+          <th data-i18n="smart_reference_copy_table_source_path">源路径</th>
+          <th data-i18n="smart_reference_copy_table_target_path">目标路径</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<div class="field">
+  <label id="refcopy-banks-title">SoundBank</label>
+  <div class="field-tree" id="refcopy-banks">
+    <table class="preview-table">
+      <thead>
+        <tr>
+          <th data-i18n="smart_reference_copy_table_name">名称</th>
+          <th data-i18n="smart_reference_copy_table_type">类型</th>
+          <th data-i18n="smart_reference_copy_table_source_path">源路径</th>
+          <th data-i18n="smart_reference_copy_table_target_path">目标路径</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<div class="inline-row" style="margin-top:8px">
+  <button type="button" class="btn primary" data-tool-action="scan" data-i18n="smart_reference_copy_scan">获取目标</button>
+  <button type="button" class="btn" id="refcopy-apply" data-tool-action="apply" disabled data-i18n="smart_reference_copy_execute">执行复制</button>
+  <button type="button" class="btn ghost" data-tool-action="full-info" data-i18n="smart_reference_copy_full_info">完整信息</button>
+</div>
+<template data-wwu-options data-wwu-target-label="smart_reference_copy_wwu_roots">
+  <p><label><span data-i18n="smart_reference_copy_wwu_mode">离线操作</span>
+    <select data-wwu-mode>
+      <option value="scan" data-i18n="smart_reference_copy_wwu_scan">扫描结构和引用</option>
+      <option value="analyze" data-i18n="smart_reference_copy_wwu_analyze">分析样本特征与差异</option>
+      <option value="wizard" data-i18n="refwizard_mode">按参考对象和录音生成</option>
+      <option value="generate" data-i18n="smart_reference_copy_wwu_generate">按录音清单生成</option>
+      <option value="clone" data-i18n="smart_reference_copy_wwu_clone">复制 Actor、Event 和 Bank</option>
+    </select>
+  </label></p>
+  <div data-wwu-show="wizard" id="refwizard" class="reference-wizard">
+    <div class="wwu-pair">
+      <label><span data-i18n="refwizard_name">新包名称</span>
+        <input type="text" data-wwu-option="name" placeholder="Story" autocomplete="off" required>
+      </label>
+      <label><span data-i18n="refwizard_policy">Event 生成规则</span>
+        <select data-wwu-option="event_policy" data-wwu-optional>
+          <option value="" data-i18n="refwizard_inherit">跟随模板</option>
+          <option value="per_group" data-i18n="refwizard_group">每组一个 Event</option>
+          <option value="per_sound" data-i18n="refwizard_sound">每个 Sound 一个 Event</option>
+        </select>
+      </label>
+    </div>
+    <p><label><span data-i18n="refwizard_inputs">录音或清单，每行一项</span>
+      <textarea rows="4" class="mono" data-wwu-list="inputs" required spellcheck="false"
+                data-i18n-placeholder="refwizard_placeholder"></textarea>
+    </label></p>
+    <div class="inline-row">
+      <button class="btn" type="button" id="refwizard-browse" data-i18n="refwizard_add">添加文件</button>
+      <span class="hint" id="refwizard-count" aria-live="polite"></span>
+    </div>
+    <p class="hint" data-i18n="refwizard_csv"></p>
+    <div class="wwu-pair">
+      <label><span data-i18n="refwizard_bank_mode">目标 SoundBank</span>
+        <select id="refwizard-bank-mode">
+          <option value="new" data-i18n="refwizard_new_bank">新建 Bank</option>
+          <option value="reuse" data-i18n="refwizard_reuse_bank">复用现有 Bank</option>
+        </select>
+      </label>
+      <label data-wizard-bank="new"><span data-i18n="refwizard_target">Bank 相对目录</span>
+        <input type="text" data-wwu-option="target_dir" placeholder="Vo/Story" autocomplete="off" required>
+      </label>
+      <label data-wizard-bank="reuse" hidden><span data-i18n="refwizard_reuse_id">目标 Bank GUID</span>
+        <input type="text" data-wwu-option="reuse_bank" autocomplete="off" required>
+      </label>
+    </div>
+    <details>
+      <summary data-i18n="refwizard_locations">目标位置与新 Work Unit</summary>
+      <p class="hint" data-i18n="refwizard_parent_hint"></p>
+      <div class="wwu-pair">
+        <label><span data-i18n="smart_reference_copy_actor_parent">Actor 新位置</span>
+          <input type="text" data-wwu-option="actor_parent" data-wwu-optional></label>
+        <label><span>Actor Work Unit</span><input type="text" data-wwu-option="actor_unit" data-wwu-optional></label>
+        <label><span data-i18n="smart_reference_copy_event_parent">Event 新位置</span>
+          <input type="text" data-wwu-option="event_parent" data-wwu-optional></label>
+        <label><span>Event Work Unit</span><input type="text" data-wwu-option="event_unit" data-wwu-optional></label>
+        <label data-wizard-bank="new"><span data-i18n="smart_reference_copy_bank_parent">Bank 新位置</span>
+          <input type="text" data-wwu-option="bank_parent" data-wwu-optional></label>
+        <label data-wizard-bank="new"><span>Bank Work Unit</span>
+          <input type="text" data-wwu-option="bank_unit" data-wwu-optional></label>
+      </div>
+    </details>
+    <details id="refwizard-template">
+      <summary data-i18n="refwizard_template">模板消歧与名称替换</summary>
+      <p class="hint" data-i18n="refwizard_template_hint"></p>
+      <div id="refwizard-choices" class="reference-wizard-choices" aria-live="polite"></div>
+      <div class="wwu-pair">
+        <label><span data-i18n="refwizard_template_sound">模板 Sound GUID</span>
+          <input type="text" data-wwu-option="template_sound" data-wwu-optional></label>
+        <label><span data-i18n="refwizard_template_container">模板容器 GUID</span>
+          <input type="text" data-wwu-option="template_container" data-wwu-optional></label>
+        <label><span data-i18n="refwizard_event_folder">模板 Event 目录 GUID</span>
+          <input type="text" data-wwu-option="event_folder" data-wwu-optional></label>
+        <label><span data-i18n="refwizard_bank">模板 Bank GUID</span>
+          <input type="text" data-wwu-option="bank" data-wwu-optional></label>
+        <label><span data-i18n="smart_reference_copy_search">字段查找</span>
+          <input type="text" data-wwu-option="search" data-wwu-optional></label>
+        <label><span data-i18n="smart_reference_copy_replace">替换为</span>
+          <input type="text" data-wwu-option="replace" data-wwu-optional></label>
+      </div>
+    </details>
+    <p class="hint" data-i18n="refwizard_no_move"></p>
+    <p class="hint" data-i18n="refwizard_preview_hint"></p>
+  </div>
+  <div data-wwu-show="generate">
+    <p><label><span data-i18n="smart_reference_copy_wwu_manifest">录音清单 JSON 的完整路径</span>
+      <input type="text" data-wwu-option="manifest_file" autocomplete="off">
+    </label> <button class="btn" data-tool-action="browse-wwu-manifest" data-i18n="wwu_browse">浏览</button></p>
+  </div>
+  <div data-wwu-show="scan analyze">
+    <p class="hint" data-i18n="smart_reference_copy_wwu_read">仅分析已保存的结构。选 Actor 时可指定 Event 和 Bank，留空则反查引用。</p>
+    <p><label><span data-i18n="smart_reference_copy_wwu_reverse">未指定 Bank 时的反查范围</span>
+      <select data-wwu-option="bank_scope">
+        <option value="direct" data-i18n="smart_reference_copy_wwu_direct">直接引用</option>
+        <option value="folders" data-i18n="smart_reference_copy_wwu_folders">包含上级目录</option>
+      </select>
+    </label></p>
+  </div>
+  <p class="hint" data-wwu-show="clone" data-i18n="smart_reference_copy_wwu_clone_hint">请指定 Actor、Event、Bank 和名称替换规则。可分别指定目标父路径和新 Work Unit 名称。</p>
+  <div data-wwu-show="scan analyze clone">
+    <div class="wwu-pair">
+      <label><span data-i18n="smart_reference_copy_wwu_events">Event 或目录 GUID</span><textarea rows="2" data-wwu-list="event_scope_ids"></textarea></label>
+      <label><span data-i18n="smart_reference_copy_wwu_banks">Bank 或目录 GUID</span><textarea rows="2" data-wwu-list="bank_scope_ids"></textarea></label>
+    </div>
+    <p class="wwu-pair">
+      <label><span data-i18n="smart_reference_copy_search">字段查找</span><input type="text" data-wwu-option="search" data-wwu-optional></label>
+      <label><span data-i18n="smart_reference_copy_replace">替换为</span><input type="text" data-wwu-option="replace" data-wwu-optional></label>
+    </p>
+    <p class="wwu-pair">
+      <label><span data-i18n="smart_reference_copy_actor_parent">Actor 新位置</span><input type="text" data-wwu-option="actor_parent_path" data-wwu-optional></label>
+      <label><span data-i18n="smart_reference_copy_event_parent">Event 新位置</span><input type="text" data-wwu-option="event_parent_path" data-wwu-optional></label>
+      <label><span data-i18n="smart_reference_copy_bank_parent">Bank 新位置</span><input type="text" data-wwu-option="bank_parent_path" data-wwu-optional></label>
+    </p>
+  </div>
+  <p class="wwu-pair" data-wwu-show="clone">
+    <label><span>Actor Work Unit</span><input type="text" data-wwu-option="actor_unit" data-wwu-optional></label>
+    <label><span>Event Work Unit</span><input type="text" data-wwu-option="event_unit" data-wwu-optional></label>
+    <label><span>Bank Work Unit</span><input type="text" data-wwu-option="bank_unit" data-wwu-optional></label>
+  </p>
+</template>

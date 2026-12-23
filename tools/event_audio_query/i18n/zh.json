@@ -1,0 +1,7 @@
+{
+  "tool.event_audio_query.name": "事件与音源查询",
+  "tool.event_audio_query.desc": "按 Event、WAV 或 UE 路径双向查询播放候选、衰减与 Bank 关联。",
+  "tool.event_audio_query.help": "每行一个 Event 名称、Event GUID、WAV 或 UE 路径。WWU 查询已保存的工程，WAAPI 查询当前工程。UE 文件名仅用于推断 Event，不能证明绑定。容器结果表示可能播放的分支。未核验收录不等于未被收录。",
+  "event_audio_query_summary": "处理 {0} 条输入，找到 {1} 条关联，{2} 条输入需要复核。",
+  "event_audio_query_columns": "输入|匹配方式|事件|动作类型|目标|声音|音源|语言|WAV 路径|定位|衰减|最低音量距离|最低音量|原长（秒）|裁切起点|裁切终点|裁后时长（秒）|音频包|收录核验|状态|事件 GUID|声音 GUID|音源 GUID"
+}

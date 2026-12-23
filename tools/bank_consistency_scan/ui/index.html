@@ -1,0 +1,70 @@
+<div class="bank-scan-wrap">
+  <style>
+    .bank-scan-p4 { display: none; }
+    .bank-scan-wrap:has(select[data-param="mode"] option[value="p4"]:checked) .bank-scan-p4 { display: flex; flex-direction: column; gap: 14px; }
+    .bank-scan-wrap:has(select[data-param="mode"] option[value="p4"]:checked) .bank-scan-dir { display: none; }
+  </style>
+  <div class="field">
+    <label data-i18n="bank_consistency_scan_mode">扫描模式</label>
+    <select data-param="mode">
+      <option value="directory" selected data-i18n="bank_consistency_scan_mode_directory">本地目录</option>
+      <option value="p4" data-i18n="bank_consistency_scan_mode_p4">Perforce depot</option>
+    </select>
+    <div class="hint" data-i18n="bank_consistency_scan_mode_hint">档位是平台目录后缀（Android / Android_High / Android_Low），不是文件名后缀。Windows 不参与移动端一致性判定。</div>
+  </div>
+
+  <div class="bank-scan-dir">
+    <div class="field wide">
+      <label data-i18n="bank_consistency_scan_root_path">本地扫描根目录</label>
+      <input type="text" class="grow mono" data-param="root_path" data-i18n-placeholder="bank_consistency_scan_root_placeholder">
+      <div class="hint" data-i18n="bank_consistency_scan_root_hint">指向包含 Android / iOS / Windows / OpenHarmony（及 _High / _Low）目录的根，支持嵌套模块。</div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" data-param="check_md5" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="bank_consistency_scan_check_md5">计算 md5，标记与标准版内容相同的冗余拷贝（仅本地模式）</span></label>
+    </div>
+  </div>
+
+  <div class="bank-scan-p4">
+    <div class="field wide">
+      <label data-i18n="bank_consistency_scan_p4_path">Depot 扫描路径</label>
+      <input type="text" class="grow mono" data-param="p4_path" data-i18n-placeholder="bank_consistency_scan_p4_placeholder">
+      <div class="hint" data-i18n="bank_consistency_scan_p4_hint">工具会追加 ....bnk 做递归扫描。全程只读（fstat / sizes / describe / filelog），不会 sync 或改 depot。</div>
+    </div>
+    <div class="field wide">
+      <label data-i18n="bank_consistency_scan_compare_branch">对照分支路径（可选）</label>
+      <input type="text" class="grow mono" data-param="compare_branch_path" data-i18n-placeholder="bank_consistency_scan_compare_placeholder">
+      <div class="hint" data-i18n="bank_consistency_scan_compare_hint">填另一分支上对应的同一层目录。异常 bank 会比对 headChange 与大小。</div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" data-param="trace_committer" checked><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="bank_consistency_scan_trace_committer">追溯 changelist 提交人（解析构建机器人描述中的 by user@）</span></label>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="field wide">
+      <label data-i18n="bank_consistency_scan_platforms">全部平台</label>
+      <input type="text" data-param="platforms" value="Android,iOS,Windows,OpenHarmony">
+    </div>
+    <div class="field">
+      <label data-i18n="bank_consistency_scan_mobile">移动端判定组</label>
+      <input type="text" data-param="mobile_platforms" value="Android,iOS,OpenHarmony">
+      <div class="hint" data-i18n="bank_consistency_scan_mobile_hint">R1 只在这些平台之间比较档位覆盖。</div>
+    </div>
+    <div class="field">
+      <label data-i18n="bank_consistency_scan_tiers">额外档位后缀</label>
+      <input type="text" data-param="tiers" value="High,Low">
+    </div>
+    <div class="field">
+      <label data-i18n="bank_consistency_scan_stale_days">过期容忍天数（0=严格）</label>
+      <input type="number" data-param="stale_days" value="0" min="0" step="1">
+      <div class="hint" data-i18n="bank_consistency_scan_stale_hint">0 = 严格：标准版只要比档位新（哪怕几秒）即报「内容过期」；目录模式同批构建有秒级时差时可调大。</div>
+    </div>
+    <div class="field">
+      <label data-i18n="bank_consistency_scan_alert_min">告警最少异常数</label>
+      <input type="number" data-param="alert_min_anomalies" value="1" min="0" step="1">
+    </div>
+  </div>
+  <div class="field">
+    <label class="check"><input type="checkbox" data-param="alert_on_anomaly"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5L5 9.5 10 3"/></svg></span><span data-i18n="bank_consistency_scan_alert_on">发现异常时发送外部通知</span></label>
+  </div>
+</div>

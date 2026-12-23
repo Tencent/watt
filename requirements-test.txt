@@ -1,0 +1,3 @@
+# Install after requirements.txt for unit tests and local browser regression tests.
+pytest==9.2.0
+playwright==1.62.0
